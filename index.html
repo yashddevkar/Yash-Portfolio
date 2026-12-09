@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Devkar | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">Yash<span>.</span></a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-controls="nav-links"
+                aria-expanded="false">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="subtitle">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hi, I'm <span>Yash Devkar</span></h1>
+
+            <h2>Aspiring Software Developer</h2>
+
+            <p>
+                I am a Computer Engineering student passionate about
+                software development, full-stack web development,
+                artificial intelligence and problem solving.
+                I enjoy building innovative solutions to real-world problems.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">View My Projects</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="profile-circle">
+                <span>YD</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-content">
+            <p>
+                Hello! I'm Yash Devkar, a second-year Computer
+                Engineering student at JSPM's BSIOTR, Wagholi,
+                affiliated with Savitribai Phule Pune University.
+            </p>
+
+            <p>
+                I am interested in software development and enjoy
+                learning new technologies, developing web applications
+                and exploring AI-powered solutions.
+                My goal is to become a skilled software developer
+                and contribute to meaningful projects.
+            </p>
+
+            <div class="about-cards">
+                <div class="about-card">
+                    <h3>Education</h3>
+                    <p>Computer Engineering</p>
+                    <p>SPPU University</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>Location</h3>
+                    <p>Pune, Maharashtra</p>
+                    <p>India</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>Career Interest</h3>
+                    <p>Software Development</p>
+                    <p>Full-Stack Development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">Technical <span>Skills</span></h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>Frontend Development</h3>
+                <div class="skill-tags">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Backend Development</h3>
+                <div class="skill-tags">
+                    <span>Node.js</span>
+                    <span>Express.js</span>
+                    <span>PHP</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+                <div class="skill-tags">
+                    <span>C</span>
+                    <span>C++</span>
+                    <span>Java</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Databases & Tools</h3>
+                <div class="skill-tags">
+                    <span>MySQL</span>
+                    <span>MongoDB</span>
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>VS Code</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <p class="section-description">
+            Explore some of the projects I have worked on.
+        </p>
+
+        <div class="project-filters">
+            <button class="filter-btn active" data-filter="all">
+                All Projects
+            </button>
+
+            <button class="filter-btn" data-filter="ai">
+                AI Projects
+            </button>
+
+            <button class="filter-btn" data-filter="web">
+                Web Development
+            </button>
+        </div>
+
+        <div class="projects-container">
+
+            <!-- Project 1 -->
+            <div class="project-card" data-category="ai">
+                <div class="project-banner green">🌱</div>
+
+                <div class="project-content">
+                    <h3>KisanAI</h3>
+
+                    <p>
+                        An AI-powered farming companion designed to
+                        assist farmers with crop planning, crop health,
+                        weather information and agricultural guidance.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>AI</span>
+                        <span>Web Development</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card" data-category="web">
+                <div class="project-banner blue">🛍️</div>
+
+                <div class="project-content">
+                    <h3>EcoBagShop</h3>
+
+                    <p>
+                        An e-commerce website focused on promoting
+                        eco-friendly bags and sustainable shopping.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>E-Commerce</span>
+                        <span>MongoDB</span>
+                    </div>
+
+                    <a href="https://ecobagshop.onrender.com" target="_blank" rel="noopener noreferrer" class="btn">Live
+                        Demo</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card" data-category="web">
+                <div class="project-banner orange">🏋️</div>
+
+                <div class="project-content">
+                    <h3>Gym Management System</h3>
+
+                    <p>
+                        A database management application designed
+                        to manage gym members, user accounts and
+                        administrative operations.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card" data-category="ai">
+                <div class="project-banner purple">🤖</div>
+
+                <div class="project-content">
+                    <h3>AI Interview Practice</h3>
+
+                    <p>
+                        An AI-based interview preparation platform
+                        designed to help students practice interview
+                        questions and improve their skills.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>Node.js</span>
+                        <span>Express.js</span>
+                        <span>AI</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <p class="section-description">
+            Let's connect and build something amazing together.
+        </p>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+
+                <p>
+                    I am interested in internship opportunities,
+                    software development projects and collaborations.
+                </p>
+
+                <p>📍 Pune, Maharashtra, India</p>
+
+                <!-- Replace with your actual email -->
+                <p>📧 yashddevkar@gmail.com</p>
+            </div>
+
+            <form id="contact-form" novalidate>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    <small class="error" id="name-error"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    <small class="error" id="email-error"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Enter your message" required></textarea>
+                    <small class="error" id="message-error"></small>
+                </div>
+
+                <button type="submit" class="btn">
+                    Validate Message
+                </button>
+
+                <p id="form-status" role="status"></p>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>© 2026 Yash Devkar. All Rights Reserved.</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

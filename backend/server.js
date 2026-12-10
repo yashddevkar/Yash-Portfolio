@@ -1,6 +1,7 @@
-
+const { pool } = require("./authDatabase");
+const sessionMiddleware = require("./sessionConfig");
 require("dotenv").config();
-
+const authRoutes = require("./authRoutes");
 const express = require("express");
 const cors = require("cors");
 const db = require("./database");
@@ -15,6 +16,14 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json({ limit: "16kb" }));
 // Swagger API Documentation
+// Session Management
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
+app.use("/api/auth", sessionMiddleware);
+
+app.use("/api/auth", authRoutes);
 app.use(
     "/api-docs",
     swaggerUi.serve,
@@ -267,7 +276,29 @@ app.post("/api/contact", (req, res) => {
         message: "Message submitted successfully"
     });
 });
+// PostgreSQL connection testing
 
+app.get("/api/db-test", async (req, res) => {
+    try {
+
+        await pool.query("SELECT 1");
+
+        return res.status(200).json({
+            success: true,
+            message: "PostgreSQL connection successful"
+        });
+
+    } catch (error) {
+
+        console.error("Database test error:", error.message);
+
+        return res.status(503).json({
+            success: false,
+            message: "Database connection unavailable"
+        });
+
+    }
+});
 // Handle unknown routes
 app.use((req, res) => {
     res.status(404).json({

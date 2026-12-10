@@ -3,7 +3,7 @@
 // 1. Backend API Configuration
 // ======================================
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://yash-portfolio-8ecx.onrender.com/api";
 
 
 // ======================================

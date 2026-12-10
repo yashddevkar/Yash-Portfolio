@@ -292,7 +292,13 @@
                     <input type="email" id="email" name="email" placeholder="Enter your email" required>
                     <small class="error" id="email-error"></small>
                 </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
 
+                    <input type="text" id="subject" name="subject" placeholder="Enter your subject" required>
+
+                    <small class="error" id="subject-error"></small>
+                </div>
                 <div class="form-group">
                     <label for="message">Message</label>
                     <textarea id="message" name="message" rows="5" placeholder="Enter your message" required></textarea>
@@ -300,7 +306,7 @@
                 </div>
 
                 <button type="submit" class="btn">
-                    Validate Message
+                    Send Message
                 </button>
 
                 <p id="form-status" role="status"></p>

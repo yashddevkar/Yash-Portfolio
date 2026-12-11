@@ -5,7 +5,7 @@ require("dotenv").config();
 const authRoutes = require("./authRoutes");
 const express = require("express");
 const cors = require("cors");
-const { pool } = require("./authDatabase");
+
 const swaggerUi = require("swagger-ui-express");
 const swaggerDocument = require("./swagger.json");
 const { timingSafeEqual } = require("node:crypto");

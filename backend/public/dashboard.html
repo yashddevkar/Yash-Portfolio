@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Yash Devkar</title>
+
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <main class="dashboard-container">
+
+        <p id="loading-message" role="status">
+            Loading your dashboard...
+        </p>
+
+        <div id="dashboard-content" hidden>
+
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Manage your personal account</p>
+                </div>
+
+                <button id="logout-btn" class="logout-btn">
+                    Logout
+                </button>
+
+            </header>
+
+            <!-- User Profile -->
+
+            <section class="dashboard-card">
+
+                <h2>My Profile</h2>
+
+                <div class="profile-info">
+
+                    <p>
+                        <strong>Name:</strong>
+                        <span id="user-name"></span>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <span id="user-email"></span>
+                    </p>
+
+                    <p>
+                        <strong>Role:</strong>
+                        <span id="user-role"></span>
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Change Password -->
+
+            <section class="dashboard-card">
+
+                <h2>Change Password</h2>
+
+                <form id="change-password-form">
+
+                    <div class="form-group">
+
+                        <label for="current-password">
+                            Current Password
+                        </label>
+
+                        <input type="password" id="current-password" autocomplete="current-password" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="new-password">
+                            New Password
+                        </label>
+
+                        <input type="password" id="new-password" autocomplete="new-password" minlength="8" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="confirm-password">
+                            Confirm New Password
+                        </label>
+
+                        <input type="password" id="confirm-password" autocomplete="new-password" required>
+
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        Update Password
+                    </button>
+
+                    <p id="password-message" role="status" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Password Recovery -->
+
+            <section class="dashboard-card">
+
+                <h2>Password Recovery</h2>
+
+                <p>
+                    Generate and securely save your recovery
+                    code in case you forget your password.
+                </p>
+
+                <form id="recovery-form">
+
+                    <div class="form-group">
+
+                        <label for="recovery-password">
+                            Current Password
+                        </label>
+
+                        <input type="password" id="recovery-password" autocomplete="current-password" required>
+
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        Generate Recovery Code
+                    </button>
+
+                    <p id="recovery-message" role="status" aria-live="polite"></p>
+
+                    <div id="recovery-result" hidden>
+
+                        <p>Your recovery code:</p>
+
+                        <code id="recovery-code"></code>
+
+                        <p class="warning-text">
+                            Save this code privately.
+                            Do not share it with anyone.
+                            Generating a new code replaces
+                            your previous code.
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <p id="dashboard-message" role="status" aria-live="polite"></p>
+
+            <a href="index.html" class="back-link">
+                ← Back to Portfolio
+            </a>
+
+        </div>
+
+    </main>
+
+    <script src="auth.js"></script>
+
+</body>
+
+</html>

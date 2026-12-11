@@ -5,7 +5,7 @@ require("dotenv").config();
 const authRoutes = require("./authRoutes");
 const express = require("express");
 const cors = require("cors");
-const db = require("./database");
+const { pool } = require("./authDatabase");
 const swaggerUi = require("swagger-ui-express");
 const swaggerDocument = require("./swagger.json");
 const { timingSafeEqual } = require("node:crypto");
@@ -120,164 +120,224 @@ app.get("/", (req, res) => {
 });
 
 // GET: Retrieve all projects
-app.get("/api/projects", (req, res) => {
-    const projects = db.prepare(
-        "SELECT * FROM projects ORDER BY id DESC"
-    ).all();
+// GET: Retrieve all projects
+app.get("/api/projects", async (req, res, next) => {
 
-    res.status(200).json({
-        success: true,
-        data: projects
-    });
+    try {
+
+        const result = await pool.query(
+            "SELECT * FROM public.projects ORDER BY id DESC"
+        );
+
+        res.status(200).json({
+            success: true,
+            data: result.rows
+        });
+
+    } catch (error) {
+
+        next(error);
+    }
 });
 
 // GET: Retrieve a single project
-app.get("/api/projects/:id", (req, res) => {
-    const project = db.prepare(
-        "SELECT * FROM projects WHERE id = ?"
-    ).get(req.params.id);
+// GET: Retrieve a single project
+app.get("/api/projects/:id", async (req, res, next) => {
 
-    if (!project) {
-        return res.status(404).json({
-            success: false,
-            message: "Project not found"
+    try {
+
+        const result = await pool.query(
+            "SELECT * FROM public.projects WHERE id = $1",
+            [req.params.id]
+        );
+
+        if (result.rows.length === 0) {
+
+            return res.status(404).json({
+                success: false,
+                message: "Project not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            data: result.rows[0]
         });
-    }
 
-    res.status(200).json({
-        success: true,
-        data: project
-    });
+    } catch (error) {
+
+        next(error);
+    }
 });
 
 // POST: Add a new project
-app.post("/api/projects", requireAdmin, validateProject, (req, res) => {
-    const {
-        title,
-        description,
-        technologies,
-        github_url,
-        live_url
-    } = req.body;
+app.post("/api/projects", requireAdmin, validateProject, async (req, res, next) => {
 
-    const result = db.prepare(`
-        INSERT INTO projects
-        (title, description, technologies, github_url, live_url)
-        VALUES (?, ?, ?, ?, ?)
-    `).run(
-        title.trim(),
-        description.trim(),
-        technologies.trim(),
-        github_url || null,
-        live_url || null
-    );
+    try {
 
-    res.status(201).json({
-        success: true,
-        message: "Project added successfully",
-        id: Number(result.lastInsertRowid)
-    });
+        const {
+            title,
+            description,
+            technologies,
+            github_url,
+            live_url
+        } = req.body;
+
+        const result = await pool.query(`
+            INSERT INTO public.projects
+            (title, description, technologies, github_url, live_url)
+            VALUES ($1, $2, $3, $4, $5)
+            RETURNING id
+        `, [
+            title.trim(),
+            description.trim(),
+            technologies.trim(),
+            github_url || null,
+            live_url || null
+        ]);
+
+        res.status(201).json({
+            success: true,
+            message: "Project added successfully",
+            id: result.rows[0].id
+        });
+
+    } catch (error) {
+        next(error);
+    }
 });
 
 // PUT: Update an existing project
-app.put("/api/projects/:id", requireAdmin, validateProject, (req, res) => {
-    const {
-        title,
-        description,
-        technologies,
-        github_url,
-        live_url
-    } = req.body;
+app.put("/api/projects/:id", requireAdmin, validateProject, async (req, res, next) => {
 
-    const result = db.prepare(`
-        UPDATE projects
-        SET title = ?, description = ?, technologies = ?,
-            github_url = ?, live_url = ?
-        WHERE id = ?
-    `).run(
-        title.trim(),
-        description.trim(),
-        technologies.trim(),
-        github_url || null,
-        live_url || null,
-        req.params.id
-    );
+    try {
 
-    if (result.changes === 0) {
-        return res.status(404).json({
-            success: false,
-            message: "Project not found"
+        const {
+            title,
+            description,
+            technologies,
+            github_url,
+            live_url
+        } = req.body;
+
+        const result = await pool.query(`
+            UPDATE public.projects
+            SET title = $1,
+                description = $2,
+                technologies = $3,
+                github_url = $4,
+                live_url = $5
+            WHERE id = $6
+        `, [
+            title.trim(),
+            description.trim(),
+            technologies.trim(),
+            github_url || null,
+            live_url || null,
+            req.params.id
+        ]);
+
+        if (result.rowCount === 0) {
+
+            return res.status(404).json({
+                success: false,
+                message: "Project not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Project updated successfully"
         });
-    }
 
-    res.status(200).json({
-        success: true,
-        message: "Project updated successfully"
-    });
+    } catch (error) {
+        next(error);
+    }
 });
 
 // DELETE: Delete a project
-app.delete("/api/projects/:id", requireAdmin, (req, res) => {
-    const result = db.prepare(
-        "DELETE FROM projects WHERE id = ?"
-    ).run(req.params.id);
+app.delete("/api/projects/:id", requireAdmin, async (req, res, next) => {
 
-    if (result.changes === 0) {
-        return res.status(404).json({
-            success: false,
-            message: "Project not found"
+    try {
+
+        const result = await pool.query(
+            "DELETE FROM public.projects WHERE id = $1",
+            [req.params.id]
+        );
+
+        if (result.rowCount === 0) {
+
+            return res.status(404).json({
+                success: false,
+                message: "Project not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Project deleted successfully"
         });
-    }
 
-    res.status(200).json({
-        success: true,
-        message: "Project deleted successfully"
-    });
+    } catch (error) {
+        next(error);
+    }
 });
 
 // POST: Save contact form messages
-app.post("/api/contact", (req, res) => {
-    const body = req.body || {};
-    const fields = ["name", "email", "subject", "message"];
+app.post("/api/contact", async (req, res, next) => {
 
-    for (const field of fields) {
-        if (
-            typeof body[field] !== "string" ||
-            !body[field].trim() ||
-            body[field].length > 2000
-        ) {
+    try {
+
+        const body = req.body || {};
+
+        const fields = ["name", "email", "subject", "message"];
+
+        for (const field of fields) {
+
+            if (
+                typeof body[field] !== "string" ||
+                !body[field].trim() ||
+                body[field].length > 2000
+            ) {
+
+                return res.status(400).json({
+                    success: false,
+                    message: `Invalid or missing ${field}`
+                });
+            }
+        }
+
+        const { name, email, subject, message } = body;
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email.trim())) {
+
             return res.status(400).json({
                 success: false,
-                message: `Invalid or missing ${field}`
+                message: "Invalid email address"
             });
         }
-    }
 
-    const { name, email, subject, message } = body;
+        await pool.query(`
+            INSERT INTO public.contacts
+            (name, email, subject, message)
+            VALUES ($1, $2, $3, $4)
+        `, [
+            name.trim(),
+            email.trim(),
+            subject.trim(),
+            message.trim()
+        ]);
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email.trim())) {
-        return res.status(400).json({
-            success: false,
-            message: "Invalid email address"
+        res.status(201).json({
+            success: true,
+            message: "Message submitted successfully"
         });
+
+    } catch (error) {
+        next(error);
     }
-
-    db.prepare(`
-        INSERT INTO contacts (name, email, subject, message)
-        VALUES (?, ?, ?, ?)
-    `).run(
-        name.trim(),
-        email.trim(),
-        subject.trim(),
-        message.trim()
-    );
-
-    res.status(201).json({
-        success: true,
-        message: "Message submitted successfully"
-    });
 });
 // PostgreSQL connection testing
 

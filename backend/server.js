@@ -1,3 +1,4 @@
+const taskRoutes = require("./taskRoutes");
 const path = require("node:path");
 const { pool } = require("./authDatabase");
 const sessionMiddleware = require("./sessionConfig");
@@ -27,6 +28,9 @@ if (process.env.NODE_ENV === "production") {
 app.use("/api/auth", sessionMiddleware);
 
 app.use("/api/auth", authRoutes);
+// TaskFlow APIs
+app.use("/api/tasks", sessionMiddleware);
+app.use("/api/tasks", taskRoutes);
 app.use(
     "/api-docs",
     swaggerUi.serve,

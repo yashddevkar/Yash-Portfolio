@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Yash Devkar</title>
+
+    <link rel="stylesheet" href="taskflow.css">
+</head>
+
+<body>
+
+    <header class="task-header">
+        <div class="brand">Task<span>Flow</span></div>
+
+        <nav>
+            <a href="index.html">Portfolio</a>
+            <a href="dashboard.html">My Account</a>
+            <button id="logout-btn" type="button">Logout</button>
+        </nav>
+    </header>
+
+    <p id="session-message" role="status">
+        Checking your session...
+    </p>
+
+    <main class="task-container" id="task-app" hidden>
+
+        <!-- Dashboard Heading -->
+
+        <section class="dashboard-heading">
+
+            <div>
+                <p class="welcome-text" id="welcome-user"></p>
+                <h1>My Tasks</h1>
+                <p>Organize your work and improve productivity.</p>
+            </div>
+
+            <button id="add-task-btn" class="primary-btn">
+                + Add Task
+            </button>
+
+        </section>
+
+        <!-- Dashboard Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card total">
+                <p>Total Tasks</p>
+                <h2 id="total-tasks">0</h2>
+            </div>
+
+            <div class="stat-card pending">
+                <p>Pending</p>
+                <h2 id="pending-tasks">0</h2>
+            </div>
+
+            <div class="stat-card progress">
+                <p>In Progress</p>
+                <h2 id="progress-tasks">0</h2>
+            </div>
+
+            <div class="stat-card completed">
+                <p>Completed</p>
+                <h2 id="completed-tasks">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Search and Filters -->
+
+        <section class="filter-section">
+
+            <input type="search" id="search-input" aria-label="Search tasks" placeholder="Search your tasks..."
+                maxlength="150">
+
+            <select id="status-filter" aria-label="Filter by status">
+
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+
+            </select>
+
+            <select id="priority-filter" aria-label="Filter by priority">
+
+                <option value="all">All Priorities</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+
+            </select>
+
+        </section>
+
+        <!-- Status Messages -->
+
+        <p id="task-message" role="status" aria-live="polite"></p>
+
+        <div id="loading-state" class="loading-state" hidden>
+            <div class="spinner"></div>
+            <p>Loading your tasks...</p>
+        </div>
+
+        <!-- Task List -->
+
+        <section id="task-list" class="task-list">
+            <!-- Tasks will be loaded here using JavaScript -->
+        </section>
+
+        <!-- Empty State -->
+
+        <div id="empty-state" class="empty-state" hidden>
+
+            <h2>No tasks found</h2>
+
+            <p>Create a new task or change your search filters.</p>
+
+        </div>
+
+        <!-- Pagination -->
+
+        <section class="pagination">
+
+            <button id="prev-page" type="button" disabled>
+                Previous
+            </button>
+
+            <span id="page-info">Page 1 of 1</span>
+
+            <button id="next-page" type="button" disabled>
+                Next
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- Add / Edit Task Modal -->
+
+    <dialog id="task-modal" class="task-modal">
+
+        <div class="modal-header">
+
+            <h2 id="modal-title">Add New Task</h2>
+
+            <button id="close-modal" class="close-btn" type="button" aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="task-form">
+
+            <input type="hidden" id="task-id">
+
+            <div class="form-group">
+
+                <label for="task-title">Task Title</label>
+
+                <input type="text" id="task-title" placeholder="Enter task title" maxlength="150" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="task-description">Description</label>
+
+                <textarea id="task-description" rows="4" maxlength="2000"
+                    placeholder="Enter task description"></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="task-priority">Priority</label>
+
+                <select id="task-priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="task-status">Status</label>
+
+                <select id="task-status">
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="task-due-date">Due Date</label>
+
+                <input type="date" id="task-due-date">
+
+            </div>
+
+            <p id="form-message" role="status" aria-live="polite"></p>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancel-task" class="secondary-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="save-task" class="primary-btn">
+                    Save Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <footer>
+        <p>TaskFlow | Developed by Yash Devkar</p>
+    </footer>
+
+    <script src="taskflow.js"></script>
+
+</body>
+
+</html>
